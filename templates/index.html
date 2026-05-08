@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitAuto | AI-Powered Open Source Contributor</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="app-container">
+        <header class="main-header">
+            <div class="banner-container">
+                <img src="/static/banner.png?v=3" alt="GitAuto Banner" class="glass-banner">
+                <div class="banner-overlay"></div>
+            </div>
+            <h1 class="logo">GITAUTO</h1>
+            <p class="tagline">AI-POWERED OPEN SOURCE CONTRIBUTOR</p>
+        </header>
+
+        <nav class="glass-nav">
+            <button class="nav-link active" data-tab="discovery">DISCOVERY</button>
+            <button class="nav-link" data-tab="workspace">WORKSPACE</button>
+            <button class="nav-link" data-tab="analysis">ANALYSIS</button>
+            <button class="nav-link" data-tab="deploy">DEPLOY</button>
+            <button class="nav-link" data-tab="academy">ACADEMY</button>
+            <button class="nav-link" data-tab="report">REPORT</button>
+            <button class="nav-link" data-tab="progress">PROGRESS</button>
+            <button class="nav-link" data-tab="setup">SETUP</button>
+        </nav>
+
+        <!-- DISCOVERY TAB -->
+        <section id="discovery" class="tab-content active">
+            <div class="search-grid">
+                <div class="glass-card side-panel">
+                    <h3>SEARCH MATRIX</h3>
+                    <div class="input-group">
+                        <label>LANGUAGE</label>
+                        <select id="lang-select">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="typescript">TypeScript</option>
+                            <option value="go">Go</option>
+                            <option value="rust">Rust</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="c">C</option>
+                            <option value="swift">Swift</option>
+                            <option value="kotlin">Kotlin</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>TARGET COMPANY/ORG</label>
+                        <select id="org-select">
+                            <option value="">All Open Source</option>
+                            <option value="org:dropbox">Dropbox</option>
+                            <option value="org:facebook">Meta/Facebook</option>
+                            <option value="org:google">Google</option>
+                            <option value="org:microsoft">Microsoft</option>
+                            <option value="org:netflix">Netflix</option>
+                            <option value="org:airbnb">Airbnb</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>KEYWORDS</label>
+                        <input type="text" id="query-input" placeholder="e.g. bug fix">
+                    </div>
+                    <button id="search-btn" class="btn-primary">SCAN ISSUES</button>
+                    <p class="btn-explanation">Searches GitHub for "good first issues" matching your tech stack.</p>
+                    <div id="status-text" class="status">READY.</div>
+                </div>
+
+                <div class="glass-card main-panel">
+                    <h3>OPEN OPPORTUNITIES</h3>
+                    <div class="table-container">
+                        <table id="issues-table">
+                            <thead>
+                                <tr>
+                                    <th>TITLE</th>
+                                    <th>REPO</th>
+                                    <th>DATE</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="details-section" class="details-grid hidden">
+                <div class="glass-card">
+                    <h3>REPOSITORY INTELLIGENCE</h3>
+                    <div class="repo-info">
+                        <p><strong>REPO:</strong> <span id="detail-repo">-</span></p>
+                        <p><strong>ISSUE:</strong> <span id="detail-title">-</span></p>
+                    </div>
+                    <div class="doc-viewer">
+                        <div class="doc-tabs">
+                            <button class="doc-tab active" data-doc="readme">README</button>
+                            <button class="doc-tab" data-doc="guidelines">GUIDELINES</button>
+                        </div>
+                        <div id="doc-content" class="markdown-body">Select a target.</div>
+                    </div>
+                </div>
+                <div class="glass-card side-panel">
+                    <h3>ACTIONS</h3>
+                    <button id="analyze-btn" class="btn-primary">ANALYZE & TEACH</button>
+                    <p class="btn-explanation">Triggers AI to study the repo and explain the issue to you.</p>
+                    <hr>
+                    <button id="automate-btn" class="btn-primary btn-large btn-glow">STAGE FOR DEPLOYMENT</button>
+                    <p class="btn-explanation">Prepare the fix and move to the DEPLOY tab for final review and push.</p>
+                </div>
+            </div>
+
+            <div id="automation-monitor" class="glass-card hidden">
+                <h3>🚀 AUTOMATION PIPELINE ACTIVE</h3>
+                <div class="progress-bar"><div id="progress-fill"></div></div>
+                <div id="automation-logs" class="log-viewer"></div>
+            </div>
+        </section>
+
+        <!-- ANALYSIS TAB -->
+        <section id="analysis" class="tab-content">
+            <div class="analysis-grid">
+                <div class="glass-card main-panel">
+                    <h3>📐 ARCHITECTURAL PLAN</h3>
+                    <div id="analysis-result" class="markdown-body">Awaiting synthesis from Workspace...</div>
+                </div>
+                <div class="glass-card side-panel">
+                    <h3>🚀 EXECUTION</h3>
+                    <p class="btn-explanation">After reviewing the logic, proceed to deployment.</p>
+                    <button id="goto-deploy-btn" class="btn-primary btn-large btn-glow">PROCEED TO DEPLOY</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEPLOY TAB -->
+        <section id="deploy" class="tab-content">
+            <div class="deploy-grid">
+                <div class="glass-card main-panel">
+                    <h3>🚀 DEPLOYMENT STAGE</h3>
+                    <div class="deployment-flow">
+                        <div class="flow-item">
+                            <span class="status-dot green"></span>
+                            <div class="flow-content">
+                                <h4>PLANNING PHASE</h4>
+                                <p>Architectural plan generated and approved.</p>
+                            </div>
+                        </div>
+                        <div class="flow-item">
+                            <span id="push-dot" class="status-dot pulse"></span>
+                            <div class="flow-content">
+                                <h4>UPLOAD PHASE</h4>
+                                <p>Pushing code to your fork and initiating Pull Request.</p>
+                                <button id="final-push-btn" class="btn-primary btn-glow">PROCEED: PUSH TO GITHUB</button>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div id="deploy-monitor" class="hidden">
+                        <h4>LIVE DEPLOYMENT LOGS</h4>
+                        <div id="deploy-logs" class="log-viewer"></div>
+                    </div>
+                </div>
+                <div class="glass-card side-panel">
+                    <h3>👀 REVIEW TRACKER</h3>
+                    <div class="review-status">
+                        <div class="status-row">
+                            <span>PR STATUS:</span>
+                            <span id="pr-status-val" class="yellow">NOT STARTED</span>
+                        </div>
+                        <div class="status-row">
+                            <span>FEEDBACK:</span>
+                            <span id="company-feedback" class="text-dim">Awaiting PR submission...</span>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="learning-hint">
+                        <strong>TIP:</strong> Companies usually look for clean code and adherence to their STYLE.md during review.
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- LEARNING LAB (WORKSPACE) -->
+        <section id="workspace" class="tab-content">
+            <div class="lab-container">
+                <div class="lab-header">
+                    <h2 class="lab-title">THE LEARNING LAB</h2>
+                    <p class="lab-subtitle">Master open-source concepts through interactive, AI-powered explanations.</p>
+                </div>
+
+                <!-- Quick Topic Buttons -->
+                <div class="topic-categories">
+                    <div class="category-group">
+                        <span class="category-label">GIT BASICS</span>
+                        <div class="topic-buttons">
+                            <button class="topic-btn" data-term="Git">Git</button>
+                            <button class="topic-btn" data-term="Git Commit">Commit</button>
+                            <button class="topic-btn" data-term="Git Branch">Branch</button>
+                            <button class="topic-btn" data-term="Git Merge">Merge</button>
+                            <button class="topic-btn" data-term="Pull Request">Pull Request</button>
+                            <button class="topic-btn" data-term="Git Fork">Fork</button>
+                        </div>
+                    </div>
+                    <div class="category-group">
+                        <span class="category-label">DEV WORKFLOW</span>
+                        <div class="topic-buttons">
+                            <button class="topic-btn" data-term="CI/CD">CI/CD</button>
+                            <button class="topic-btn" data-term="Linting">Linting</button>
+                            <button class="topic-btn" data-term="Code Review">Code Review</button>
+                            <button class="topic-btn" data-term="Unit Testing">Testing</button>
+                            <button class="topic-btn" data-term="Docker">Docker</button>
+                        </div>
+                    </div>
+                    <div class="category-group">
+                        <span class="category-label">ARCHITECTURE</span>
+                        <div class="topic-buttons">
+                            <button class="topic-btn" data-term="API">API</button>
+                            <button class="topic-btn" data-term="REST API">REST</button>
+                            <button class="topic-btn" data-term="WebSocket">WebSocket</button>
+                            <button class="topic-btn" data-term="Microservices">Microservices</button>
+                            <button class="topic-btn" data-term="Database Schema">DB Schema</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Search Bar -->
+                <div class="lab-search-bar">
+                    <input type="text" id="term-input" placeholder="Or type any term: e.g. OAuth, GraphQL, Kubernetes...">
+                    <button id="explain-btn" class="btn-primary lab-search-btn">DECODE</button>
+                </div>
+
+                <!-- AI Response Area -->
+                <div class="lab-response-area glass-card" id="lab-response-card">
+                    <div id="term-result">
+                        <div class="empty-state">
+                            <div class="empty-icon-row">
+                                <span class="empty-icon">1</span>
+                                <span class="empty-arrow">&rarr;</span>
+                                <span class="empty-icon">2</span>
+                                <span class="empty-arrow">&rarr;</span>
+                                <span class="empty-icon">3</span>
+                            </div>
+                            <h3 class="empty-title">Pick a topic or type your own</h3>
+                            <p class="empty-desc">Click any button above, or type a term and hit DECODE.<br>The AI will break it down into a structured, step-by-step explanation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Context + Navigation -->
+                <div class="lab-bottom-row">
+                    <div class="glass-card lab-context-card">
+                        <span class="context-label">CURRENT ISSUE CONTEXT</span>
+                        <h4 id="ws-target-repo">No repo selected</h4>
+                        <p id="ws-target-title">Select an issue from the Discovery tab first.</p>
+                    </div>
+                    <div class="glass-card lab-action-card">
+                        <span class="context-label">READY TO CONTRIBUTE?</span>
+                        <p class="lab-action-desc">When you understand the concepts, move to Analysis for a code-level breakdown.</p>
+                        <button id="generate-plan-btn" class="btn-primary">VIEW FIX ANALYSIS &rarr;</button>
+                    </div>
+                    <div class="glass-card lab-history-card">
+                        <span class="context-label">RECENTLY DECODED</span>
+                        <div id="decoded-history" class="decoded-history">
+                            <p class="text-dim tiny-note">Your decoded terms will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORT TAB -->
+        <section id="report" class="tab-content">
+            <div class="report-container">
+                <!-- Report Header -->
+                <div class="report-hero glass-card">
+                    <div class="report-hero-left">
+                        <span class="report-status-badge" id="report-badge">AWAITING</span>
+                        <h2 id="report-title">No contribution yet</h2>
+                        <p class="report-repo-label">Repository: <span id="report-repo-name">-</span></p>
+                    </div>
+                    <div class="report-hero-right">
+                        <a id="report-pr-link" href="#" target="_blank" class="btn-primary report-pr-btn" style="display:none">VIEW PULL REQUEST &rarr;</a>
+                        <button id="refresh-report-btn" class="btn-secondary">REFRESH</button>
+                    </div>
+                </div>
+
+                <!-- Explanation Section -->
+                <div class="glass-card report-section">
+                    <h3 class="report-section-title">WHY THIS FIX?</h3>
+                    <p id="report-explanation" class="report-explanation-text">Submit a contribution to see the reasoning here.</p>
+                </div>
+
+                <!-- Code Viewer: Before / After -->
+                <div class="glass-card report-section">
+                    <h3 class="report-section-title">CODE CHANGES</h3>
+                    <p class="report-file-label">File: <code id="report-file-path">-</code></p>
+                    <div class="code-tabs">
+                        <button class="code-tab active" data-code-view="before">BEFORE</button>
+                        <button class="code-tab" data-code-view="after">AFTER</button>
+                    </div>
+                    <div class="code-viewer">
+                        <pre id="code-before" class="code-pane active">Original code will appear here after a contribution.</pre>
+                        <pre id="code-after" class="code-pane">Modified code will appear here after a contribution.</pre>
+                    </div>
+                </div>
+
+                <!-- Key Changes + Terms Grid -->
+                <div class="report-learn-grid">
+                    <div class="glass-card report-section">
+                        <h3 class="report-section-title">KEY CHANGES</h3>
+                        <div id="report-key-changes" class="key-changes-list">
+                            <p class="text-dim">No changes recorded yet.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card report-section">
+                        <h3 class="report-section-title">CONCEPTS USED</h3>
+                        <div id="report-terms" class="terms-glossary">
+                            <p class="text-dim">Technical terms from the fix will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACADEMY TAB -->
+        <section id="academy" class="tab-content">
+            <div class="academy-grid">
+                <div class="glass-card">
+                    <h3>🛠️ THE WORKFLOW PROCESS</h3>
+                    <div class="process-steps">
+                        <div class="step">
+                            <span class="step-num">1</span>
+                            <div class="step-text">
+                                <h4>DISCOVERY</h4>
+                                <p>We scan GitHub using the <code>good-first-issue</code> label. These are vetted by maintainers for beginners.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">2</span>
+                            <div class="step-text">
+                                <h4>FORKING & CLONING</h4>
+                                <p>A "Fork" creates your own copy of the code. "Cloning" downloads it to your local machine for the AI to work on.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">3</span>
+                            <div class="step-text">
+                                <h4>BRANCHING</h4>
+                                <p>We create a "Feature Branch". This isolates your changes so you don't mess up the main code.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">4</span>
+                            <div class="step-text">
+                                <h4>PULL REQUEST (PR)</h4>
+                                <p>The final step! You ask the project owner to "Pull" your changes into their project.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <h3>📚 COMMON TERMINOLOGY</h3>
+                    <div class="glossary-list">
+                        <p><strong>Linting:</strong> Checking code for style errors.</p>
+                        <p><strong>CI/CD:</strong> Automated testing and deployment.</p>
+                        <p><strong>Repo:</strong> A folder containing all project files.</p>
+                        <p><strong>Commit:</strong> A "snapshot" of your code changes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRESS TAB -->
+        <section id="progress" class="tab-content">
+            <div class="stats-grid">
+                <div class="stat-card glass-card">
+                    <span class="stat-val">0</span>
+                    <span class="stat-label">DEPLOYS</span>
+                </div>
+                <div class="stat-card glass-card">
+                    <span class="stat-val">0</span>
+                    <span class="stat-label">MERGED</span>
+                </div>
+                <div class="stat-card glass-card">
+                    <span class="stat-val">0</span>
+                    <span class="stat-label">XP GAINED</span>
+                </div>
+            </div>
+            <div class="glass-card">
+                <h3>PERSONAL CHRONICLE</h3>
+                <div class="table-container">
+                    <table id="logs-table">
+                        <thead>
+                            <tr>
+                                <th>DATE</th>
+                                <th>REPO</th>
+                                <th>LOGIC</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETUP TAB -->
+        <section id="setup" class="tab-content">
+            <div class="setup-grid">
+                <div class="glass-card">
+                    <h3>⚡ CORE CONFIGURATION</h3>
+                    <div class="input-group">
+                        <label>GITHUB ACCESS TOKEN</label>
+                        <input type="password" id="gh-token" placeholder="ghp_...">
+                    </div>
+                    <div class="input-group">
+                        <label>OPENROUTER API KEY</label>
+                        <input type="password" id="or-key" placeholder="sk-...">
+                    </div>
+                    <button id="save-setup-btn" class="btn-primary">UPDATE ENGINE</button>
+                    <p class="btn-explanation">Saves keys to .env and restarts managers.</p>
+                    <div id="setup-status" class="status"></div>
+                </div>
+                <div class="glass-card">
+                    <h3>⚙️ ADVANCED SETTINGS</h3>
+                    <div class="input-group">
+                        <label>AI MODEL</label>
+                        <select id="model-select">
+                            <option value="openrouter/free" selected>Auto-Select Free Model (Recommended)</option>
+                            <option value="meta-llama/llama-3.2-3b-instruct:free">Llama 3.2 3B (Free)</option>
+                            <option value="google/gemini-2.0-flash-exp:free">Gemini 2.0 Flash (Free)</option>
+                            <option value="local-ollama">Local Ollama</option>
+                        </select>
+                    </div>
+                    <div class="toggle-group">
+                        <label><input type="checkbox" checked> AUTO-FORK ON SELECT</label>
+                        <label><input type="checkbox" checked> AUTO-PR GENERATION</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

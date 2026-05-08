@@ -1,0 +1,11 @@
+PyGithub
+gitpython
+python-dotenv
+openai
+requests
+markdown
+fastapi
+uvicorn
+jinja2
+python-multipart
+aiohttp

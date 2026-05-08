@@ -1,0 +1,138 @@
+/* Premium Ultra-Glass MacBook Dark Theme */
+:root {
+    --primary-color: #a78bfa;
+    --bg-color: #050505;
+    --glass-bg: rgba(20, 20, 20, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-main: #ffffff;
+    --text-dim: #94a3b8;
+    --glow-purple: rgba(139, 92, 246, 0.15);
+    --glow-blue: rgba(59, 130, 246, 0.1);
+}
+
+body {
+    background-color: var(--bg-color) !important;
+    background-image: 
+        radial-gradient(circle at 10% 20%, var(--glow-purple) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, var(--glow-blue) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 50%) !important;
+    background-attachment: fixed !important;
+    font-family: 'Inter', -apple-system, sans-serif !important;
+    color: var(--text-main) !important;
+    margin: 0;
+}
+
+.gradio-container {
+    background: transparent !important;
+}
+
+/* Glass Cards */
+.block {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(25px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(25px) saturate(180%) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8) !important;
+    margin-bottom: 30px !important;
+    padding: 20px !important;
+}
+
+/* Tabs Styling */
+.tab-nav {
+    border: none !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    padding: 8px !important;
+    border-radius: 18px !important;
+    margin-bottom: 30px !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.tab-nav button {
+    border: none !important;
+    background: transparent !important;
+    color: var(--text-dim) !important;
+    font-weight: 600 !important;
+    padding: 10px 20px !important;
+    border-radius: 12px !important;
+    transition: all 0.3s ease !important;
+}
+
+.tab-nav button.selected {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Inputs & Forms */
+input, textarea, .dropdown {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 14px !important;
+    color: white !important;
+    padding: 12px !important;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary-color) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.2) !important;
+}
+
+/* Buttons */
+button.primary {
+    background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%) !important;
+    border: none !important;
+    border-radius: 16px !important;
+    color: white !important;
+    padding: 14px 28px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    box-shadow: 0 10px 20px -5px rgba(124, 58, 237, 0.5) !important;
+    cursor: pointer !important;
+}
+
+button.primary:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 15px 30px -5px rgba(124, 58, 237, 0.6) !important;
+}
+
+/* Dataframe customization */
+.dataframe {
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    background: transparent !important;
+}
+
+.dataframe table {
+    background: transparent !important;
+}
+
+.dataframe th {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--text-dim) !important;
+}
+
+/* Header */
+#app-header {
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+#app-header h1 {
+    font-size: 5rem !important;
+    font-weight: 900 !important;
+    letter-spacing: -3px !important;
+    background: linear-gradient(to bottom, #ffffff, #64748b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+}
+
+#app-header h3 {
+    text-align: center;
+    color: var(--text-dim);
+    font-weight: 400;
+    margin-top: -10px;
+}

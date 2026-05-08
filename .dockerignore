@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+temp_repos/
+.git/
+*.md
+.dockerignore
+learning_log.json
+latest_report.json
